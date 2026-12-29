@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Doctor Friend — 35-Week Gantt Chart &amp; Weekly Time Table</title>
+  <style>
+    :root{
+      --background:#f5f6f8; --foreground:#161a20; --card:#ffffff; --card-border:#eceef2;
+      --border:#d7dce3; --content:#f4f6f9; --primary:#2563eb; --primary-foreground:#ffffff;
+      --secondary:#eef1f6; --secondary-foreground:#1e2733; --muted-foreground:#5a6472;
+      --placeholder:#98a2b3; --link:#1d4ed8; --error:#dc2626; --success:#15803d; --warning:#b45309;
+      --chart-1:#2563eb; --chart-2:#0e7490; --chart-3:#7c3aed; --chart-4:#be185d;
+      --chart-5:#c2410c; --chart-6:#0f766e;
+    }
+    *,*::before,*::after{box-sizing:border-box;border-width:0;border-style:solid}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--background);color:var(--foreground);
+      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      font-size:14px;line-height:1.5}
+    h1,h2,h3,p,ul,figure{margin:0}
+    ul{padding:0;list-style:none}
+    button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+    select,input{font:inherit;color:inherit}
+    table{border-collapse:collapse}
+    .team-tasks{margin-top:.25rem;display:flex;flex-direction:column;gap:.2rem}
+    .team-tasks li{color:var(--foreground);line-height:1.35;padding-left:.6rem;position:relative}
+    .team-tasks li::before{content:"";position:absolute;left:0;top:.5em;width:.25rem;height:.25rem;border-radius:9999px;background:var(--muted-foreground);opacity:.6}
+    .divide-\[var\(--card-border\)\] > :not([hidden]) ~ :not([hidden]){border-color:var(--card-border)}
+    #gantt-table thead th{background:var(--content)}
+    .tab-btn,.tt-filter{border:0}
+
+.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.bg-\[var\(--background\)\]{background-color:var(--background)}
+.bg-\[var\(--card\)\]{background-color:var(--card)}
+.bg-\[var\(--content\)\]{background-color:var(--content)}
+.bg-\[var\(--primary\)\]{background-color:var(--primary)}
+.bg-\[var\(--secondary\)\]{background-color:var(--secondary)}
+.border{border-width:1px}
+.border-\[var\(--border\)\]{border-color:var(--border)}
+.border-\[var\(--card-border\)\]{border-color:var(--card-border)}
+.border-\[var\(--error\)\]{border-color:var(--error)}
+.border-b{border-bottom-width:1px}
+.border-collapse{border-collapse:collapse}
+.border-dashed{border-style:dashed}
+.border-r{border-right-width:1px}
+.border-r-2{border-right-width:2px}
+.border-t{border-top-width:1px}
+.border-t-2{border-top-width:2px}
+.border-y{border-top-width:1px;border-bottom-width:1px}
+.col-span-2{grid-column:span 2 / span 2}
+.cursor-pointer{cursor:pointer}
+.divide-y> :not([hidden]) ~ :not([hidden]){border-top-width:1px}
+.fixed{position:fixed}
+.flex{display:flex}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.font-bold{font-weight:700}
+.font-medium{font-weight:500}
+.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.font-semibold{font-weight:600}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-2\.5{gap:0.625rem}
+.gap-3{gap:0.75rem}
+.gap-x-4{column-gap:1rem}
+.gap-y-2{row-gap:0.5rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.h-1\.5{height:0.375rem}
+.h-2\.5{height:0.625rem}
+.h-3{height:0.75rem}
+.h-3\.5{height:0.875rem}
+.h-6{height:1.5rem}
+.hidden{display:none}
+.hover\:bg-\[var\(--content\)\]:hover{background-color:var(--content)}
+.hover\:border-\[var\(--primary\)\]:hover{border-color:var(--primary)}
+.inline-block{display:inline-block}
+.inline-flex{display:inline-flex}
+.inset-0{top:0;right:0;bottom:0;left:0}
+.items-center{align-items:center}
+.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-relaxed{line-height:1.625}
+.leading-snug{line-height:1.375}
+@media (min-width:1024px){.lg\:flex-row{flex-direction:row}}
+@media (min-width:1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1024px){.lg\:items-center{align-items:center}}
+@media (min-width:1024px){.lg\:justify-between{justify-content:space-between}}
+.m-0{margin:0}
+.max-w-\[1680px\]{max-width:1680px}
+.max-w-\[340px\]{max-width:340px}
+.max-w-xl{max-width:36rem}
+.mb-0\.5{margin-bottom:0.125rem}
+@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.min-w-0{min-width:0}
+.min-w-\[135px\]{min-width:135px}
+.min-w-\[270px\]{min-width:270px}
+.mt-0\.5{margin-top:0.125rem}
+.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.overflow-hidden{overflow:hidden}
+.overflow-x-auto{overflow-x:auto}
+.p-0{padding:0}
+.p-1{padding:0.25rem}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-4{padding:1rem}
+.p-5{padding:1.25rem}
+.pb-0\.5{padding-bottom:0.125rem}
+.pb-3{padding-bottom:0.75rem}
+.placeholder\:text-\[var\(--placeholder\)\]::placeholder{color:var(--placeholder)}
+.pt-1{padding-top:0.25rem}
+.pt-2{padding-top:0.5rem}
+.px-1{padding-left:0.25rem;padding-right:0.25rem}
+.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.rounded{border-radius:0.25rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:0.5rem}
+.rounded-md{border-radius:0.375rem}
+.rounded-sm{border-radius:0.125rem}
+.rounded-xl{border-radius:0.75rem}
+.shadow-xl{box-shadow:0 20px 25px -5px rgb(0 0 0 / .1),0 8px 10px -6px rgb(0 0 0 / .1)}
+.shrink-0{flex-shrink:0}
+@media (min-width:640px){.sm\:col-span-1{grid-column:span 1 / span 1}}
+@media (min-width:640px){.sm\:grid{display:grid}}
+@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:640px){.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:640px){.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:640px){.sm\:hidden{display:none}}
+@media (min-width:640px){.sm\:p-5{padding:1.25rem}}
+@media (min-width:640px){.sm\:text-base{font-size:1rem;line-height:1.5rem}}
+@media (min-width:640px){.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}
+@media (min-width:640px){.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}
+.space-y-1> :not([hidden]) ~ :not([hidden]){margin-top:0.25rem}
+.space-y-1\.5> :not([hidden]) ~ :not([hidden]){margin-top:0.375rem}
+.space-y-2> :not([hidden]) ~ :not([hidden]){margin-top:0.5rem}
+.space-y-2\.5> :not([hidden]) ~ :not([hidden]){margin-top:0.625rem}
+.space-y-3> :not([hidden]) ~ :not([hidden]){margin-top:0.75rem}
+.space-y-4> :not([hidden]) ~ :not([hidden]){margin-top:1rem}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.text-\[var\(--error\)\]{color:var(--error)}
+.text-\[var\(--foreground\)\]{color:var(--foreground)}
+.text-\[var\(--link\)\]{color:var(--link)}
+.text-\[var\(--muted-foreground\)\]{color:var(--muted-foreground)}
+.text-\[var\(--primary\)\]{color:var(--primary)}
+.text-\[var\(--primary-foreground\)\]{color:var(--primary-foreground)}
+.text-\[var\(--secondary-foreground\)\]{color:var(--secondary-foreground)}
+.text-\[var\(--success\)\]{color:var(--success)}
+.text-\[var\(--warning\)\]{color:var(--warning)}
+.text-center{text-align:center}
+.text-left{text-align:left}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-sm{font-size:0.875rem;line-height:1.25rem}
+.text-xs{font-size:0.75rem;line-height:1rem}
+.tracking-tight{letter-spacing:-0.015em}
+.transition-colors{transition:background-color .15s,border-color .15s,color .15s}
+.w-0\.5{width:0.125rem}
+.w-2\.5{width:0.625rem}
+.w-4{width:1rem}
+.w-\[52px\]{width:52px}
+.w-full{width:100%}
+.whitespace-nowrap{white-space:nowrap}
+@media (min-width:1280px){.xl\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.z-50{z-index:50}
+
+
+    .planned-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 5px,
+        color-mix(in srgb, var(--foreground) 14%, transparent) 5px,
+        color-mix(in srgb, var(--foreground) 14%, transparent) 9px
+      );
+    }
+    .gantt-grid-cell {
+      min-width: 30px;
+      width: 30px;
+    }
+    .break-col {
+      background: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
+    }
+    .today-line {
+      border-right: 2px dashed var(--error) !important;
+    }
+    .sticky-col-wbs {
+      position: sticky;
+      left: 0;
+      z-index: 20;
+    }
+    .sticky-col-task {
+      position: sticky;
+      left: 52px;
+      z-index: 20;
+    }
+    @media (max-width: 639px) {
+      .sticky-col-task {
+        position: static;
+      }
+    }
+    </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div id="load-error" class="hidden max-w-[1680px] mx-auto px-3 pt-3">
+    <div class="bg-[var(--card)] border border-[var(--error)] rounded-xl p-3 text-xs text-[var(--foreground)]">
+      <b class="text-[var(--error)]">The sheet did not load.</b> <span></span>
+      <button onclick="location.reload()" class="ml-2 px-2 py-0.5 rounded border border-[var(--border)] font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">Retry</button>
+    </div>
+  </div>
+  <div class="max-w-[1680px] mx-auto p-3 sm:p-5 space-y-4 min-w-0">
+
+    <!-- Header Card -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              NINU Graduation Project · 2026–2027
+            </span>
+            <span id="range-label" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)]">W1 → W35</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)]">
+              Security · Logo · Mobile Fork · IoT · Q1/Q2
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">
+            AI Doctor Friend: Ambient Clinical Documentation for Colloquial Egyptian Arabic
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            Faculty of Engineering, Electrical Engineering Department, Artificial Intelligence Program — New Ismailia National University
+          </p>
+        </div>
+
+        <!-- KPI Summary Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+            <div class="text-xs text-[var(--muted-foreground)]">Term 1 (W1–W12)</div>
+            <div id="kpi-t1" class="text-sm font-bold text-[var(--success)] tabular-nums">—</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+            <div class="text-xs text-[var(--muted-foreground)]">Term 2 (W17–W35)</div>
+            <div id="kpi-t2" class="text-sm font-bold text-[var(--primary)] tabular-nums">—</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+            <div class="text-xs text-[var(--muted-foreground)]">Visible Tasks</div>
+            <div id="kpi-visible" class="text-sm font-bold text-[var(--foreground)] tabular-nums">— / —</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+            <div class="text-xs text-[var(--muted-foreground)]">Team &amp; Gates</div>
+            <div id="kpi-team" class="text-sm font-bold text-[var(--warning)] tabular-nums">— Members</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs + Compact Mobile Filter Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+        <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5" role="tablist">
+          <button data-tab="gantt" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">
+            Gantt Timeline (W1–W35)
+          </button>
+          <button data-tab="timetable" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            Weekly Time Table (W1–W35)
+          </button>
+          <button data-tab="team" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            Team Matrix (9 Members)
+          </button>
+          <button data-tab="milestones" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            Milestones &amp; Q1/Q2 Track
+          </button>
+        </nav>
+
+        <button id="toggle-filters-btn" class="sm:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+          Filters
+        </button>
+      </div>
+
+      <!-- Filter Bar -->
+      <div id="filter-bar" class="hidden sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
+        <label class="flex flex-col gap-1 text-xs text-[var(--muted-foreground)]">
+          <span>Term / Status</span>
+          <select id="filter-term" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">
+            <option value="all">All Semesters (W1–W35)</option>
+            <option value="Term 1">Term 1 — Completed (W1–W12)</option>
+            <option value="Term 2">Term 2 — Planned (W17–W35)</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1 text-xs text-[var(--muted-foreground)]">
+          <span>Team Member (Lead or Support)</span>
+          <select id="filter-member" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">
+            <option value="all">All 9 Team Members</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1 text-xs text-[var(--muted-foreground)]">
+          <span>Project Phase</span>
+          <select id="filter-phase" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)]">
+            <option value="all">All 8 Phases</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1 text-xs text-[var(--muted-foreground)]">
+          <span>Search Tasks / Deliverables</span>
+          <div class="flex gap-1.5">
+            <input id="filter-search" type="text" placeholder="e.g., Q1, Security, Logo, Mobile, ESP32..." class="w-full min-w-0 px-2.5 py-1.5 rounded-lg text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)]" />
+            <button id="reset-filters" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] shrink-0">
+              Reset
+            </button>
+          </div>
+        </label>
+      </div>
+    </header>
+
+    <!-- TAB 1: GANTT TIMELINE -->
+    <section id="panel-gantt" class="space-y-3 min-w-0">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-4 h-3 rounded-sm inline-block" style="background: var(--chart-1)"></span>
+            <span class="font-medium">Completed (Term 1: W1–W12)</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-4 h-3 rounded-sm inline-block planned-hatch border" style="border-color: var(--chart-2); background-color: color-mix(in srgb, var(--chart-2) 28%, transparent)"></span>
+            <span class="font-medium">Planned (Term 2: W17–W35)</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-4 h-3 rounded-sm inline-block break-col border border-[var(--border)]"></span>
+            <span class="text-[var(--muted-foreground)]">Exams &amp; Break (W13–W16)</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-0.5 h-3.5 inline-block border-r-2 border-dashed border-[var(--error)]"></span>
+            <span id="sheet-stamp" class="text-xs text-[var(--muted-foreground)]"></span>
+        <span id="today-label" class="font-semibold text-[var(--error)]">Today</span>
+          </span>
+        </div>
+        <span class="text-xs text-[var(--muted-foreground)]">Click any task row or bar for dates, owners &amp; deliverables</span>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table id="gantt-table" class="border-collapse w-full text-xs">
+            <thead id="gantt-thead"></thead>
+            <tbody id="gantt-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WEEKLY TIME TABLE (W1-W35) -->
+    <section id="panel-timetable" class="hidden space-y-3 min-w-0">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="p-4 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-[var(--foreground)]">Week-by-Week Graduation Project Time Table (W1–W35)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Egyptian academic weeks (Sat–Fri) showing active WBS items, tracks, weekly focus, and milestone gates.</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button data-tt="all" class="tt-filter px-2.5 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">All 35 Wks</button>
+            <button data-tt="Term 1" class="tt-filter px-2.5 py-1 rounded-lg font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">Term 1</button>
+            <button data-tt="Term 2" class="tt-filter px-2.5 py-1 rounded-lg font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">Term 2</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[var(--content)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 px-3 font-semibold">Week</th>
+                <th class="py-2.5 px-3 font-semibold">Calendar Dates (Sat–Fri)</th>
+                <th class="py-2.5 px-3 font-semibold">Active WBS</th>
+                <th class="py-2.5 px-3 font-semibold">Active Tracks</th>
+                <th class="py-2.5 px-3 font-semibold">Weekly Focus &amp; Key Deliverables</th>
+                <th class="py-2.5 px-3 font-semibold">Gate / Status</th>
+              </tr>
+            </thead>
+            <tbody id="timetable-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TEAM MATRIX (9 MEMBERS) -->
+    <section id="panel-team" class="hidden space-y-3 min-w-0">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+        <h2 class="text-sm font-bold text-[var(--foreground)]">9-Member Functional Track &amp; Responsibility Matrix</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Click any team member card to filter the 35-week Gantt timeline for their tasks. Mohamed Korayem leads the Native Mobile Application track continuing from his active React Native/Expo fork (korayeem).
+        </p>
+      </div>
+      <div id="team-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- TAB 4: MILESTONES & Q1/Q2 RESEARCH TRACK -->
+    <section id="panel-milestones" class="hidden space-y-4 min-w-0">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="p-4 border-b border-[var(--card-border)]">
+          <h2 class="text-sm font-bold text-[var(--foreground)]">Project Milestone Gates &amp; Acceptance Criteria (M1–M7)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Chronological quality gates governing Term 1 completion and Term 2 graduation defense readiness.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[var(--content)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 px-3 font-semibold">Gate</th>
+                <th class="py-2.5 px-3 font-semibold">Week</th>
+                <th class="py-2.5 px-3 font-semibold">Target Date</th>
+                <th class="py-2.5 px-3 font-semibold">Milestone Title</th>
+                <th class="py-2.5 px-3 font-semibold">Responsible Lead(s)</th>
+                <th class="py-2.5 px-3 font-semibold">Acceptance Criteria</th>
+                <th class="py-2.5 px-3 font-semibold">Status</th>
+              </tr>
+            </thead>
+            <tbody id="milestones-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="p-4 border-b border-[var(--card-border)]">
+          <h2 class="text-sm font-bold text-[var(--foreground)]">Q1 &amp; Q2 Journal Publication Roadmap (WBS 7.1 &amp; 8.2)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Translating the Term 1 IEEE systems manuscript into a Q1/Q2 clinical informatics journal submission once Term 2 prospective evaluation (M1–M13) completes.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[var(--content)] border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 px-3 font-semibold">Tier</th>
+                <th class="py-2.5 px-3 font-semibold">Target Journal</th>
+                <th class="py-2.5 px-3 font-semibold">Publisher</th>
+                <th class="py-2.5 px-3 font-semibold">Alignment with AI Doctor Friend</th>
+                <th class="py-2.5 px-3 font-semibold">Required Term 2 Evidence</th>
+                <th class="py-2.5 px-3 font-semibold">Target Window</th>
+              </tr>
+            </thead>
+            <tbody id="q1q2-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task Detail Modal -->
+    <div id="task-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: color-mix(in srgb, var(--background) 70%, transparent); backdrop-filter: blur(2px);">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-xl w-full p-5 space-y-4 shadow-xl">
+        <div class="flex items-start justify-between gap-3 border-b border-[var(--card-border)] pb-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="modal-wbs" class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]"></span>
+              <span id="modal-status" class="px-2 py-0.5 rounded text-xs font-semibold"></span>
+              <span id="modal-track" class="px-2 py-0.5 rounded text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]"></span>
+            </div>
+            <h3 id="modal-title" class="text-sm sm:text-base font-bold text-[var(--foreground)]"></h3>
+            <p id="modal-phase" class="text-xs text-[var(--muted-foreground)]"></p>
+          </div>
+          <button id="modal-close" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] shrink-0">
+            Close
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-[var(--muted-foreground)]">Week Window</div>
+            <div id="modal-weeks" class="font-bold tabular-nums mt-0.5"></div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="text-[var(--muted-foreground)]">Calendar Dates</div>
+            <div id="modal-dates" class="font-bold tabular-nums mt-0.5"></div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5 col-span-2 sm:col-span-1">
+            <div class="text-[var(--muted-foreground)]">Dependencies</div>
+            <div id="modal-deps" class="font-bold mt-0.5"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+            <div class="text-[var(--muted-foreground)] font-semibold">Assigned Ownership</div>
+            <div><span class="text-[var(--muted-foreground)]">Lead:</span> <span id="modal-lead" class="font-bold text-[var(--foreground)]"></span></div>
+            <div><span class="text-[var(--muted-foreground)]">Support:</span> <span id="modal-support" class="text-[var(--foreground)]"></span></div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3 space-y-1">
+            <div class="text-[var(--muted-foreground)] font-semibold">Verifiable Deliverable</div>
+            <p id="modal-deliverable" class="text-[var(--foreground)] leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script>
+/* ===== Sheet-backed data layer (Gantt · Weekly Time Table · Milestones · Task Breakdown) ===== */
+const SHEET_ID = "1dnV3ZCPGNyOiFWp1zw_GuJdT4tzF2_Hs7Hl4Gixp6V8";
+const TABS = {
+  gantt: "Gantt",
+  weekly: "Weekly Time Table",
+  milestones: "Milestones",
+  breakdown: "Task Breakdown"
+};
+
+let START_DATE = new Date("2026-10-10T00:00:00");
+let TOTAL_WEEKS = 35;
+let CURRENT_WEEK = 12;
+const BREAK_START = 13;
+const BREAK_END = 16;
+
+let PHASES = [];
+let TEAM = [];
+let MILESTONES = [];
+let WEEK_ROWS = {};
+let MONTH_SPANS = [];
+let ttFilter = "all";
+
+const PHASE_COLOR_VAR = {
+      P1: "var(--chart-1)",
+      P2: "var(--chart-2)",
+      P3: "var(--chart-3)",
+      P4: "var(--error)",
+      P5: "var(--chart-2)",
+      P6: "var(--success)",
+      P7: "var(--chart-4)",
+      P8: "var(--warning)"
+    };
+
+const Q1Q2_VENUES = [
+      { tier: "Q1", journal: "IEEE Journal of Biomedical and Health Informatics (JBHI)", publisher: "IEEE", scope: "Clinical AI systems, dialectal ambient speech, LLM medication safety & IoT edge capture", evidence: "Systems eval (M4/M14/M16) + M1–M3 ASR + M5–M7 safety shadow", window: "W33 (May 2027)" },
+      { tier: "Q1", journal: "JAMIA (J. Am. Med. Inform. Assoc.)", publisher: "Oxford / AMIA", scope: "Human-in-the-loop CDS safety boundaries, CPOE alert fatigue & clinical workflow", evidence: "M5–M11 clinician PDQI-9, timed error-catch & DECIDE-AI checklist", window: "W33 (May 2027)" },
+      { tier: "Q1", journal: "npj Digital Medicine", publisher: "Nature Portfolio", scope: "Clinical AI safety evaluation, hallucination audit & low-resource linguistic equity", evidence: "Prospective Egyptian cohort M1–M13 + TRIPOD+AI calibration", window: "W33 (May 2027)" },
+      { tier: "Q2", journal: "JMIR Medical Informatics", publisher: "JMIR", scope: "Applied clinic informatics, mobile/web ambient assistants & 3D triage UX", evidence: "Full systems + M1–M13 pilot usability (SUS) & mobile/hardware demo", window: "W33 (May 2027)" },
+      { tier: "Q2", journal: "BMC Medical Informatics & Decision Making", publisher: "Springer Nature", scope: "Decision support alert fatigue, bilingual EHR & open-architecture evaluation", evidence: "M4–M7 safety/reconciliation + M12–M13 triage/avatar study", window: "W33 (May 2027)" }
+    ];
+
+    function fmtDate(d) {
+      return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    }
+    function fmtShort(d) {
+      return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+    }
+    function weekRangeDates(wStart, wEnd) {
+      const d0 = new Date(START_DATE.getTime() + (wStart - 1) * 7 * 86400000);
+      const d1 = new Date(START_DATE.getTime() + (wEnd * 7 - 1) * 86400000);
+      return `${fmtShort(d0)} – ${fmtDate(d1)}`;
+    }
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cell = "", inQ = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQ) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { cell += '"'; i++; }
+        else inQ = false;
+      } else cell += c;
+      continue;
+    }
+    if (c === '"') { inQ = true; continue; }
+    if (c === ",") { row.push(cell); cell = ""; continue; }
+    if (c === "\r") continue;
+    if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; continue; }
+    cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(c => (c || "").trim() !== ""));
+}
+
+function csvUrl(tab) {
+  return "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
+    "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent(tab);
+}
+
+async function getRows(tab) {
+  const res = await fetch(csvUrl(tab), { cache: "no-store" });
+  if (!res.ok) throw new Error(tab + " tab returned HTTP " + res.status);
+  return parseCSV(await res.text());
+}
+
+function num(v, dflt) {
+  const n = parseInt(String(v).replace(/[^\d-]/g, ""), 10);
+  return isNaN(n) ? dflt : n;
+}
+
+function buildPhases(ganttRows, deps) {
+  const order = [], map = new Map();
+  ganttRows.forEach(r => {
+    const wbs = (r[0] || "").trim();
+    if (!/^\d+(\.\d+)?$/.test(wbs)) return;
+    const label = (r[1] || "").trim();
+    const m = label.match(/^(P\d+)\s*[-–—:]\s*(.*)$/);
+    const pid = m ? m[1] : (label || "P?");
+    const pname = m ? ("Phase " + m[1].slice(1) + " — " + m[2]) : label;
+    if (!map.has(pid)) { map.set(pid, { id: pid, name: pname, tasks: [] }); order.push(pid); }
+    const start = num(r[6], 1);
+    const end = Math.max(start, num(r[7], start));
+    map.get(pid).tasks.push({
+      id: wbs,
+      name: (r[2] || "").trim(),
+      track: (r[3] || "").trim() || "—",
+      lead: (r[4] || "").trim() || "—",
+      support: (r[5] || "").trim() || "—",
+      start: start,
+      end: end,
+      status: ((r[8] || "").trim() || "Planned"),
+      deps: deps[wbs] || "—",
+      deliverable: (r[9] || "").trim() || "—"
+    });
+  });
+  const phases = order.map(k => map.get(k));
+  phases.forEach(p => {
+    p.tasks.sort((a, b) => a.start - b.start || a.id.localeCompare(b.id, undefined, { numeric: true }));
+    const starts = p.tasks.map(t => t.start);
+    p.term = Math.min.apply(null, starts) > 12 ? "Term 2" : "Term 1";
+    p.status = p.tasks.every(t => /^completed$/i.test(t.status)) ? "Completed" : "Planned";
+  });
+  return phases;
+}
+
+function buildDeps(rows) {
+  const out = {};
+  rows.forEach(r => {
+    const wbs = (r[0] || "").trim();
+    if (!/^\d+(\.\d+)?$/.test(wbs)) return;
+    const d = (r[9] || "").trim();
+    if (d) out[wbs] = d;
+  });
+  return out;
+}
+
+function buildMilestones(rows) {
+  const out = [];
+  rows.forEach(r => {
+    const code = (r[0] || "").trim();
+    if (!/^M\d+/i.test(code)) return;
+    out.push({
+      code: code,
+      week: num(r[1], 0),
+      term: (r[2] || "").trim() || "—",
+      title: (r[3] || "").trim(),
+      owner: (r[4] || "").trim(),
+      status: (r[5] || "").trim() || "Planned",
+      criteria: (r[6] || "").trim()
+    });
+  });
+  return out.sort((a, b) => a.week - b.week);
+}
+
+function buildWeeks(rows) {
+  const out = {};
+  rows.forEach(r => {
+    const w = num(r[0], 0);
+    if (!w) return;
+    out[w] = {
+      start: (r[1] || "").trim(),
+      end: (r[2] || "").trim(),
+      term: (r[3] || "").trim(),
+      tasks: (r[4] || "").trim(),
+      tracks: (r[5] || "").trim(),
+      focus: (r[6] || "").trim()
+    };
+  });
+  return out;
+}
+
+function buildTeam() {
+  const order = [], map = new Map();
+  const tokens = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)",
+    "var(--chart-5)", "var(--chart-6)", "var(--success)", "var(--warning)", "var(--error)"];
+  PHASES.forEach(ph => ph.tasks.forEach(t => {
+    const lead = (t.lead || "").trim();
+    if (!lead || lead === "—" || /^all\b/i.test(lead)) return;
+    if (!map.has(lead)) {
+      map.set(lead, { short: lead, name: lead, token: tokens[map.size % tokens.length], trackCounts: {}, term1: [], term2: [] });
+      order.push(lead);
+    }
+    const m = map.get(lead);
+    m.trackCounts[t.track] = (m.trackCounts[t.track] || 0) + 1;
+    (t.start > 12 ? m.term2 : m.term1).push(t);
+  }));
+  order.forEach(k => {
+    const m = map.get(k);
+    const best = Object.keys(m.trackCounts).sort((a, b) => m.trackCounts[b] - m.trackCounts[a])[0];
+    m.track = best || "—";
+    m.term1.sort((a, b) => a.start - b.start);
+    m.term2.sort((a, b) => a.start - b.start);
+  });
+  return order.map(k => map.get(k));
+}
+
+function buildMonthSpans() {
+  const spans = [];
+  for (let w = 1; w <= TOTAL_WEEKS; w++) {
+    const row = WEEK_ROWS[w];
+    const d = row && row.start ? new Date(row.start + "T00:00:00") : new Date(START_DATE.getTime() + (w - 1) * 7 * 86400000);
+    const key = d.getFullYear() + "-" + d.getMonth();
+    const label = d.toLocaleDateString("en-GB", { month: "short" }) + " " + String(d.getFullYear()).slice(2);
+    const last = spans[spans.length - 1];
+    if (last && last.key === key) { last.e = w; }
+    else spans.push({ key: key, label: label, s: w, e: w });
+  }
+  spans.forEach(sp => {
+    sp.kind = (sp.s >= BREAK_START && sp.e <= BREAK_END) ? "break" : (sp.e <= CURRENT_WEEK ? "t1" : "t2");
+    if (sp.kind === "break") sp.label += " (Break)";
+  });
+  return spans;
+}
+
+function computeCurrentWeek() {
+  const days = Math.floor((Date.now() - START_DATE.getTime()) / 86400000);
+  const w = Math.floor(days / 7) + 1;
+  return Math.min(Math.max(w, 1), TOTAL_WEEKS);
+}
+
+function loadFromSheet(ganttRows, weeklyRows, milestoneRows, breakdownRows) {
+  const deps = buildDeps(breakdownRows);
+  PHASES = buildPhases(ganttRows, deps);
+  MILESTONES = buildMilestones(milestoneRows);
+  WEEK_ROWS = buildWeeks(weeklyRows);
+  const weeks = Object.keys(WEEK_ROWS).map(Number).filter(n => n > 0);
+  if (weeks.length) TOTAL_WEEKS = Math.max.apply(null, weeks);
+  if (WEEK_ROWS[1] && WEEK_ROWS[1].start) START_DATE = new Date(WEEK_ROWS[1].start + "T00:00:00");
+  CURRENT_WEEK = computeCurrentWeek();
+  TEAM = buildTeam();
+  MONTH_SPANS = buildMonthSpans();
+}
+
+function updateSummary() {
+  const all = PHASES.reduce((a, p) => a.concat(p.tasks), []);
+  const t1 = all.filter(t => t.start <= 12);
+  const t1done = t1.filter(t => /^completed$/i.test(t.status)).length;
+  const t2 = all.filter(t => t.start > 12).length;
+  const pct = t1.length ? Math.round(t1done * 100 / t1.length) : 0;
+  const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  set("kpi-t1", t1done + " Done (" + pct + "%)");
+  set("kpi-t2", t2 + " Planned");
+  set("kpi-team", TEAM.length + " Members · " + MILESTONES.length + " M");
+  const range = document.getElementById("range-label");
+  if (range) {
+    const w1 = WEEK_ROWS[1], wN = WEEK_ROWS[TOTAL_WEEKS];
+    range.textContent = "W1 (" + (w1 ? fmtDate(new Date(w1.start + "T00:00:00")) : fmtDate(START_DATE)) + ") → W" +
+      TOTAL_WEEKS + " (" + (wN ? fmtDate(new Date(wN.end + "T00:00:00")) : "—") + ")";
+  }
+  const today = document.getElementById("today-label");
+  if (today) today.textContent = "Today: " + fmtDate(new Date()) + " (W" + CURRENT_WEEK + ")";
+  const stamp = document.getElementById("sheet-stamp");
+  if (stamp) stamp.textContent = "Live from the shared Google Sheet · " + new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+}
+
+    function buildHeader() {
+      const thead = document.getElementById("gantt-thead");
+      let mRow = `<tr class="bg-[var(--content)] border-b border-[var(--border)]">
+        <th rowspan="2" class="sticky-col-wbs bg-[var(--content)] border-r border-[var(--border)] px-2 py-2 text-center font-bold w-[52px]">WBS</th>
+        <th rowspan="2" class="sticky-col-task bg-[var(--content)] border-r border-[var(--border)] px-3 py-2 text-left font-bold min-w-[270px] max-w-[340px]">Phase / Task</th>
+        <th rowspan="2" class="bg-[var(--content)] border-r border-[var(--border)] px-2.5 py-2 text-left font-bold min-w-[135px]">Lead Owner</th>`;
+      MONTH_SPANS.forEach(m => {
+        const span = m.e - m.s + 1;
+        const cls = m.kind === "break" ? "break-col text-[var(--muted-foreground)]" : "text-[var(--foreground)]";
+        const todayBorder = m.e === CURRENT_WEEK ? " today-line" : "";
+        mRow += `<th colspan="${span}" class="border-r border-[var(--border)] py-1.5 text-center font-bold whitespace-nowrap ${cls}${todayBorder}">${m.label}</th>`;
+      });
+      mRow += `</tr>`;
+
+      let wRow = `<tr class="bg-[var(--card)] border-b border-[var(--border)]">`;
+      for (let w = 1; w <= TOTAL_WEEKS; w++) {
+        const isBreak = w >= BREAK_START && w <= BREAK_END;
+        const isToday = w === CURRENT_WEEK;
+        const cls = isBreak ? "break-col text-[var(--muted-foreground)]" : (isToday ? "font-bold text-[var(--error)]" : "text-[var(--muted-foreground)]");
+        wRow += `<th class="gantt-grid-cell border-r border-[var(--card-border)] py-1 text-center tabular-nums ${cls}${isToday ? " today-line" : ""}">W${w}</th>`;
+      }
+      wRow += `</tr>`;
+      thead.innerHTML = mRow + wRow;
+    }
+
+    function openModal(task, phase) {
+      document.getElementById("modal-wbs").textContent = `WBS ${task.id}`;
+      const stEl = document.getElementById("modal-status");
+      const done = task.status === "Completed";
+      stEl.textContent = done ? "Completed (100%)" : "Planned (Term 2)";
+      stEl.style.background = done ? "color-mix(in srgb, var(--success) 18%, transparent)" : "color-mix(in srgb, var(--primary) 18%, transparent)";
+      stEl.style.color = done ? "var(--success)" : "var(--primary)";
+      document.getElementById("modal-track").textContent = task.track;
+      document.getElementById("modal-title").textContent = task.name;
+      document.getElementById("modal-phase").textContent = `${phase.name} · ${phase.term}`;
+      const dur = task.end - task.start + 1;
+      document.getElementById("modal-weeks").textContent = `W${task.start}–W${task.end} (${dur} wk${dur > 1 ? "s" : ""})`;
+      document.getElementById("modal-dates").textContent = weekRangeDates(task.start, task.end);
+      document.getElementById("modal-deps").textContent = task.deps;
+      document.getElementById("modal-lead").textContent = task.lead;
+      document.getElementById("modal-support").textContent = task.support;
+      document.getElementById("modal-deliverable").textContent = task.deliverable;
+      document.getElementById("task-modal").classList.remove("hidden");
+    }
+
+    function renderGantt() {
+      const termF = document.getElementById("filter-term").value;
+      const memberF = document.getElementById("filter-member").value;
+      const phaseF = document.getElementById("filter-phase").value;
+      const q = document.getElementById("filter-search").value.trim().toLowerCase();
+
+      const tbody = document.getElementById("gantt-tbody");
+      tbody.innerHTML = "";
+      let totalAll = 0;
+      let totalShown = 0;
+
+      PHASES.forEach(ph => {
+        totalAll += ph.tasks.length;
+        if (termF !== "all" && ph.term !== termF) return;
+        if (phaseF !== "all" && ph.id !== phaseF) return;
+
+        const matchingTasks = ph.tasks.filter(t => {
+          if (memberF !== "all") {
+            const hay = `${t.lead} ${t.support}`.toLowerCase();
+            const isAll = hay.includes("all team") || hay.includes("all 9");
+            if (!hay.includes(memberF.toLowerCase()) && !isAll) return false;
+          }
+          if (q) {
+            const hay = `${t.id} ${t.name} ${t.track} ${t.lead} ${t.support} ${t.deliverable}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (matchingTasks.length === 0) return;
+        totalShown += matchingTasks.length;
+
+        const phColor = PHASE_COLOR_VAR[ph.id] || "var(--primary)";
+        const phStart = Math.min(...matchingTasks.map(t => t.start));
+        const phEnd = Math.max(...matchingTasks.map(t => t.end));
+
+        const phTr = document.createElement("tr");
+        phTr.className = "border-y border-[var(--border)]";
+        phTr.style.background = `color-mix(in srgb, ${phColor} 12%, var(--card))`;
+        let phHtml = `
+          <td class="sticky-col-wbs px-2 py-2 text-center font-bold border-r border-[var(--border)]" style="color:${phColor}; background: color-mix(in srgb, ${phColor} 14%, var(--card))">${ph.id}</td>
+          <td class="sticky-col-task px-3 py-2 font-bold border-r border-[var(--border)]" style="background: color-mix(in srgb, ${phColor} 14%, var(--card))">${ph.name}</td>
+          <td class="px-2.5 py-2 border-r border-[var(--border)]">
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold" style="background:${ph.status === "Completed" ? "color-mix(in srgb, var(--success) 20%, transparent)" : "color-mix(in srgb, var(--primary) 18%, transparent)"}; color:${ph.status === "Completed" ? "var(--success)" : "var(--primary)"}">
+              ${ph.status === "Completed" ? "Done (T1)" : "Planned (T2)"}
+            </span>
+          </td>`;
+        for (let w = 1; w <= TOTAL_WEEKS; w++) {
+          const isBreak = w >= BREAK_START && w <= BREAK_END;
+          const isToday = w === CURRENT_WEEK;
+          const inSpan = w >= phStart && w <= phEnd;
+          phHtml += `<td class="gantt-grid-cell p-0 border-r border-[var(--card-border)] ${isBreak ? "break-col" : ""}${isToday ? " today-line" : ""}">
+            ${inSpan ? `<div class="h-1.5 mx-0.5 rounded-full" style="background:${phColor}; opacity:0.8"></div>` : ""}
+          </td>`;
+        }
+        phTr.innerHTML = phHtml;
+        tbody.appendChild(phTr);
+
+        matchingTasks.forEach(t => {
+          const tr = document.createElement("tr");
+          tr.className = "border-b border-[var(--card-border)] hover:bg-[var(--content)] cursor-pointer transition-colors";
+          const isDone = t.status === "Completed";
+          const isKorayem = t.lead.includes("Korayem");
+          const dur = t.end - t.start + 1;
+
+          let cells = `
+            <td class="sticky-col-wbs bg-[var(--card)] px-2 py-2 text-center font-mono font-semibold text-[var(--muted-foreground)] border-r border-[var(--border)]">${t.id}</td>
+            <td class="sticky-col-task bg-[var(--card)] px-3 py-2 border-r border-[var(--border)]">
+              <div class="font-medium text-[var(--foreground)] leading-snug">${t.name}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${t.track}</div>
+            </td>
+            <td class="px-2.5 py-2 border-r border-[var(--border)] whitespace-nowrap">
+              <span class="${isKorayem ? "font-bold text-[var(--chart-2)]" : "font-medium text-[var(--foreground)]"}">${t.lead}</span>
+            </td>`;
+
+          for (let w = 1; w <= TOTAL_WEEKS; w++) {
+            const isBreak = w >= BREAK_START && w <= BREAK_END;
+            const isToday = w === CURRENT_WEEK;
+            if (w === t.start) {
+              const barStyle = isDone
+                ? `background:${phColor}; color: var(--primary-foreground);`
+                : `background: color-mix(in srgb, ${phColor} 22%, var(--card)); border: 1.5px solid ${phColor}; color: var(--foreground);`;
+              cells += `<td colspan="${dur}" class="p-1 border-r border-[var(--card-border)]${t.end === CURRENT_WEEK ? " today-line" : ""}">
+                <div class="h-6 rounded-md flex items-center justify-center font-bold tabular-nums px-1.5 ${isDone ? "" : "planned-hatch"}" style="${barStyle}" title="${t.id}: ${t.name} (W${t.start}–W${t.end})">
+                  ${dur}w
+                </div>
+              </td>`;
+              w = t.end;
+            } else {
+              cells += `<td class="gantt-grid-cell border-r border-[var(--card-border)] ${isBreak ? "break-col" : ""}${isToday ? " today-line" : ""}"></td>`;
+            }
+          }
+
+          tr.innerHTML = cells;
+          tr.addEventListener("click", () => openModal(t, ph));
+          tbody.appendChild(tr);
+        });
+      });
+
+      const mTr = document.createElement("tr");
+      mTr.className = "border-t-2 border-[var(--border)] bg-[var(--content)]";
+      let mCells = `
+        <td class="sticky-col-wbs bg-[var(--content)] px-2 py-2.5 text-center font-bold text-[var(--warning)] border-r border-[var(--border)]">M1–7</td>
+        <td class="sticky-col-task bg-[var(--content)] px-3 py-2.5 font-bold text-[var(--foreground)] border-r border-[var(--border)]">Key Milestone Gates (See Milestones Tab)</td>
+        <td class="px-2.5 py-2.5 font-semibold text-[var(--muted-foreground)] border-r border-[var(--border)]">Checkpoints</td>`;
+      const mByWeek = {};
+      MILESTONES.forEach(m => mByWeek[m.week] = m);
+      for (let w = 1; w <= TOTAL_WEEKS; w++) {
+        const isToday = w === CURRENT_WEEK;
+        const m = mByWeek[w];
+        mCells += `<td class="gantt-grid-cell p-1 text-center border-r border-[var(--card-border)]${isToday ? " today-line" : ""}">
+          ${m ? `<span class="inline-flex items-center justify-center px-1 py-0.5 rounded text-xs font-bold" style="background:${m.status === "Completed" ? "var(--success)" : "var(--warning)"}; color: var(--primary-foreground)" title="${m.code} (W${m.week}): ${m.title}">${m.code}</span>` : ""}
+        </td>`;
+      }
+      mTr.innerHTML = mCells;
+      tbody.appendChild(mTr);
+      document.getElementById("kpi-visible").textContent = `${totalShown} / ${totalAll}`;
+    }
+
+    const WEEKLY_FOCUS_MAP = {
+      1: "Clinical motivation, 73-paper review start; monorepo, FastAPI async core & SQLite schema.",
+      2: "Finish Spec v1.3 & SQLite; start multi-model gateway, RBAC, Egyptian STT & SOAP prompts.",
+      3: "Finish gateway/RBAC (M1 Freeze); build STT, SOAP/Rx prompts, React SPA & 3D avatar.",
+      4: "Finish dual-engine Egyptian STT; launch Safety Engine v2, EHR portals & adaptive triage.",
+      5: "Finish SOAP reconciliation & 3D avatar bench (S18); start Playwright bridge & KACRI portal.",
+      6: "Finish Safety Engine v2 & React SPA + Logo v1.0; start single-VPS Docker/Nginx setup.",
+      7: "Finish messaging bridge & KACRI exports (M2 Core Complete); continue VPS deployment.",
+      8: "Complete live VPS Docker/Nginx/3 GB swap stack; start Mobile fork (Expo) & Hardware spec.",
+      9: "Start zero-patient systems eval (M14 dedup/chart, M4 latency, M16 load); mobile UI fork.",
+      10: "Continue M4/M16 replica stress & Mobile fork UI; start IEEE systems manuscript drafting.",
+      11: "Finish M14/M4/M16 benchmarks; continue Mobile fork showcase & IEEE paper sections.",
+      12: "Complete Mobile fork UI + Hardware Spec v2.4 + 22-pp. IEEE PDF (M3 Term 1 Delivery).",
+      17: "Term 2 Kickoff: Security/JWT hardening, fail-closed safety, Logo Kit v2.0 & Mobile security.",
+      18: "Start SQLite persistent task store/pytest & Hardware BOM procurement; continue security.",
+      19: "Finish Logo Kit v2.0, Mobile biometric auth & BOM; start Mobile 16 kHz AAC/WS studio.",
+      20: "Start STT failover optimization & Hardware breadboard 3.3V/5V electrical safety audit.",
+      21: "Finish Security/OWASP & Hybrid KDIGO floor; start ESP32 I2S firmware & Q1/Q2 IRB mapping.",
+      22: "Finish SQLite queue/pytest & Mobile Consultation Studio; start Mobile Diagnosis/EDA Studio.",
+      23: "Finish STT failover optimization; start Egyptian ASR & negation benchmark (M1–M3).",
+      24: "Finish ESP32 I2S firmware & Q1/Q2 IRB (M4 Midpoint); start 3D enclosure & Safety audit.",
+      25: "Finish Mobile Diagnosis/EDA Studio; start Mobile offline SQLite sync & fork PR preparation.",
+      26: "Start clinical PDQI-9/KACRI concordance (M8–M11) & triage/cross-device avatar study (M12–13).",
+      27: "Finish 3D branded Station + serial bridge & ASR benchmark (M1–M3); start 1.5 m room test.",
+      28: "Finish Mobile fork PR merge/builds, Station room QA & Safety shadow audit (M5–M7).",
+      29: "Start End-to-End Integration & Security Test (Web + Mobile + Station + VPS); continue eval.",
+      30: "Finish triage/avatar study (M12–M13); start Q1/Q2 journal paper integration with results.",
+      31: "Finish E2E integration & clinical evaluation (M5 Freeze); start Thesis Book chapters (Ch. 1–7).",
+      32: "Draft Q1/Q2 camera-ready manuscript & plagiarism audit; supervisor review of Thesis Book.",
+      33: "Submit Graduation Thesis & Q1/Q2 journal manuscript (M6 Gate); begin demo dry runs.",
+      34: "Final live demo dry runs (Web + Mobile + Smart Station fail-safe check) & branded slides.",
+      35: "Final Graduation Project Defense, live clinical ecosystem demo & committee Q&A (M7 Gate)."
+    };
+
+    function renderTimetable() {
+      const mByW = {};
+      MILESTONES.forEach(m => mByW[m.week] = m);
+      const tbody = document.getElementById("timetable-tbody");
+      let html = "";
+      for (let w = 1; w <= TOTAL_WEEKS; w++) {
+        const row = WEEK_ROWS[w] || {};
+        const term = (row.term || "").trim();
+        const isBrk = /break/i.test(term);
+        if (ttFilter !== "all" && term !== ttFilter) continue;
+        const dS = row.start ? new Date(row.start + "T00:00:00") : null;
+        const dE = row.end ? new Date(row.end + "T00:00:00") : null;
+        const dates = (dS && dE) ? `${fmtShort(dS)} – ${fmtDate(dE)}` : weekRangeDates(w, w);
+        const ids = isBrk ? "—" : (row.tasks || "—");
+        const tracks = isBrk ? "University Exams & Mid-Year Break" : (row.tracks || "—");
+        const focus = isBrk
+          ? "Term 1 Final Written/Practical Examinations & Mid-Year Break (no sprint deliverables)."
+          : (row.focus || "—");
+        const m = mByW[w];
+        const isCurr = w === CURRENT_WEEK;
+        const badge = m
+          ? `<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-bold" style="background:${m.status === "Completed" ? "color-mix(in srgb, var(--success) 20%, transparent)" : "color-mix(in srgb, var(--warning) 22%, transparent)"}; color:${m.status === "Completed" ? "var(--success)" : "var(--warning)"}">${m.code} Gate</span>`
+          : (isBrk
+            ? `<span class="text-xs font-semibold text-[var(--muted-foreground)]">Break</span>`
+            : `<span class="text-xs font-semibold" style="color:${w <= CURRENT_WEEK ? "var(--success)" : "var(--primary)"}">${w <= CURRENT_WEEK ? "Done" : "Planned"}</span>`);
+        html += `<tr class="${isBrk ? "break-col" : ""} ${isCurr ? "font-semibold" : ""} hover:bg-[var(--content)]" ${isCurr ? 'style="background: color-mix(in srgb, var(--warning) 14%, var(--card))"' : ""}>
+          <td class="py-2 px-3 font-mono font-bold whitespace-nowrap">W${w}${isCurr ? " ★" : ""}</td>
+          <td class="py-2 px-3 tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">${dates}</td>
+          <td class="py-2 px-3 font-mono font-semibold text-[var(--foreground)]">${ids}</td>
+          <td class="py-2 px-3 text-[var(--muted-foreground)]">${tracks}</td>
+          <td class="py-2 px-3 text-[var(--foreground)]">${focus}</td>
+          <td class="py-2 px-3 whitespace-nowrap">${badge}</td>
+        </tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function renderTeam() {
+      const grid = document.getElementById("team-grid");
+      grid.innerHTML = "";
+      TEAM.forEach(m => {
+        const leadCount = PHASES.flatMap(p => p.tasks).filter(t => t.lead === m.short).length;
+        const isKorayem = m.short === "Mohamed Korayem";
+        const card = document.createElement("div");
+        card.className = "bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 cursor-pointer hover:border-[var(--primary)] transition-colors flex flex-col justify-between";
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${m.token}"></span>
+                  <h3 class="text-sm font-bold text-[var(--foreground)] leading-snug">${m.name}</h3>
+                </div>
+                              </div>
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold shrink-0 bg-[var(--content)] border border-[var(--border)] tabular-nums">${leadCount} Lead</span>
+            </div>
+            <div class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold" style="background: color-mix(in srgb, ${m.token} 15%, transparent); color:${m.token}">
+              ${m.track}${isKorayem ? " ★" : ""}
+            </div>
+            <div class="space-y-1.5 text-xs pt-1">
+              ${m.term1.length ? `<div class="bg-[var(--content)] rounded-lg p-2.5 border border-[var(--card-border)]">
+                <div class="font-semibold text-[var(--success)] mb-0.5">Term 1 · ${m.term1.length} task${m.term1.length > 1 ? "s" : ""} (W1–W12)</div>
+                <ul class="team-tasks">${m.term1.map(t => `<li><b class="font-mono">${t.id}</b> ${t.name}</li>`).join("")}</ul>
+              </div>` : ""}
+              ${m.term2.length ? `<div class="bg-[var(--content)] rounded-lg p-2.5 border border-[var(--card-border)]">
+                <div class="font-semibold text-[var(--primary)] mb-0.5">Term 2 · ${m.term2.length} task${m.term2.length > 1 ? "s" : ""} (W17–W35)</div>
+                <ul class="team-tasks">${m.term2.map(t => `<li><b class="font-mono">${t.id}</b> ${t.name}</li>`).join("")}</ul>
+              </div>` : ""}
+            </div>
+            <div class="text-xs font-semibold text-[var(--link)] pt-1">View ${m.short}'s Gantt tasks →</div>
+        `;
+        card.addEventListener("click", () => {
+          document.getElementById("filter-member").value = m.short;
+          switchTab("gantt");
+          renderGantt();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function renderMilestonesAndQ1Q2() {
+      document.getElementById("milestones-tbody").innerHTML = MILESTONES.map(m => {
+        const done = m.status === "Completed";
+        const dEnd = fmtDate(new Date(START_DATE.getTime() + (m.week * 7 - 1) * 86400000));
+        return `<tr class="hover:bg-[var(--content)]">
+          <td class="py-2.5 px-3 font-mono font-bold" style="color:${done ? "var(--success)" : "var(--warning)"}">${m.code}</td>
+          <td class="py-2.5 px-3 font-semibold tabular-nums whitespace-nowrap">W${m.week} (${m.term})</td>
+          <td class="py-2.5 px-3 tabular-nums whitespace-nowrap text-[var(--muted-foreground)]">${dEnd}</td>
+          <td class="py-2.5 px-3 font-bold text-[var(--foreground)]">${m.title}</td>
+          <td class="py-2.5 px-3 text-[var(--foreground)]">${m.owner}</td>
+          <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${m.criteria}</td>
+          <td class="py-2.5 px-3">
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-bold" style="background:${done ? "color-mix(in srgb, var(--success) 18%, transparent)" : "color-mix(in srgb, var(--warning) 18%, transparent)"}; color:${done ? "var(--success)" : "var(--warning)"}">
+              ${done ? "DONE" : "PLANNED"}
+            </span>
+          </td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("q1q2-tbody").innerHTML = Q1Q2_VENUES.map(v => `
+        <tr class="hover:bg-[var(--content)]">
+          <td class="py-2.5 px-3 font-bold"><span class="inline-flex px-2 py-0.5 rounded text-xs" style="background:${v.tier === "Q1" ? "color-mix(in srgb, var(--primary) 18%, transparent)" : "color-mix(in srgb, var(--chart-2) 18%, transparent)"}; color:${v.tier === "Q1" ? "var(--primary)" : "var(--chart-2)"}">${v.tier}</span></td>
+          <td class="py-2.5 px-3 font-bold text-[var(--foreground)]">${v.journal}</td>
+          <td class="py-2.5 px-3 text-[var(--muted-foreground)] whitespace-nowrap">${v.publisher}</td>
+          <td class="py-2.5 px-3 text-[var(--foreground)]">${v.scope}</td>
+          <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${v.evidence}</td>
+          <td class="py-2.5 px-3 font-semibold tabular-nums whitespace-nowrap">${v.window}</td>
+        </tr>
+      `).join("");
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? "tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-[var(--secondary)] text-[var(--secondary-foreground)]";
+      });
+      ["gantt", "timetable", "team", "milestones"].forEach(id => {
+        document.getElementById(`panel-${id}`).classList.toggle("hidden", id !== tabName);
+      });
+    }
+
+function populateFilters() {
+  const selMember = document.getElementById("filter-member");
+  selMember.innerHTML = '<option value="all">All ' + TEAM.length + ' Team Members</option>';
+  TEAM.forEach(m => {
+    const opt = document.createElement("option");
+    opt.value = m.short;
+    opt.textContent = m.short + " (" + m.track + ")";
+    selMember.appendChild(opt);
+  });
+  const selPhase = document.getElementById("filter-phase");
+  selPhase.innerHTML = '<option value="all">All ' + PHASES.length + ' Phases</option>';
+  PHASES.forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = p.id;
+    opt.textContent = p.name;
+    selPhase.appendChild(opt);
+  });
+}
+
+    function wireUI() {
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll(".tt-filter").forEach(btn => btn.addEventListener("click", () => {
+      ttFilter = btn.dataset.tt;
+      document.querySelectorAll(".tt-filter").forEach(b => {
+        b.className = b.dataset.tt === ttFilter
+          ? "tt-filter px-2.5 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "tt-filter px-2.5 py-1 rounded-lg font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]";
+      });
+      renderTimetable();
+    }));
+    ["filter-term", "filter-member", "filter-phase"].forEach(id => document.getElementById(id).addEventListener("change", renderGantt));
+    document.getElementById("filter-search").addEventListener("input", renderGantt);
+    document.getElementById("reset-filters").addEventListener("click", () => {
+      document.getElementById("filter-term").value = "all";
+      document.getElementById("filter-member").value = "all";
+      document.getElementById("filter-phase").value = "all";
+      document.getElementById("filter-search").value = "";
+      renderGantt();
+    });
+    document.getElementById("toggle-filters-btn").addEventListener("click", () => {
+      document.getElementById("filter-bar").classList.toggle("hidden");
+      document.getElementById("filter-bar").classList.toggle("grid");
+    });
+    document.getElementById("modal-close").addEventListener("click", () => document.getElementById("task-modal").classList.add("hidden"));
+    document.getElementById("task-modal").addEventListener("click", (e) => { if (e.target.id === "task-modal") document.getElementById("task-modal").classList.add("hidden"); });
+    }
+
+function initUI() {
+  populateFilters();
+  updateSummary();
+  wireUI();
+  buildHeader();
+  renderGantt();
+  renderTimetable();
+  renderTeam();
+  renderMilestonesAndQ1Q2();
+}
+
+async function boot() {
+  try {
+    const [ganttRows, weeklyRows, milestoneRows, breakdownRows] = await Promise.all([
+      getRows(TABS.gantt),
+      getRows(TABS.weekly),
+      getRows(TABS.milestones),
+      getRows(TABS.breakdown).catch(() => [])
+    ]);
+    if (!ganttRows.length) throw new Error("the Gantt tab came back empty");
+    loadFromSheet(ganttRows, weeklyRows, milestoneRows, breakdownRows);
+  } catch (err) {
+    const box = document.getElementById("load-error");
+    const msg = box.querySelector("span");
+    if (msg) msg.textContent = err.message;
+    box.classList.remove("hidden");
+    document.getElementById("gantt-tbody").innerHTML =
+      '<tr><td class="px-3 py-6 text-[var(--muted-foreground)]">Waiting for the sheet…</td></tr>';
+    return;
+  }
+  initUI();
+}
+
+boot();
+  </script>
+</body>
+</html>
